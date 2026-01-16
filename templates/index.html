@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Past Question Paper E-hub System{% endblock %}
+
+{% block content %}
+<div class="row align-items-center min-vh-75">
+    <div class="col-lg-6">
+        <div class="text-center text-lg-start">
+            <h1 class="display-4 fw-bold text-primary mb-4">
+                Past Question Paper E-hub System
+            </h1>
+            <p class="lead mb-4">
+                Access all past examination resources from the comfort of your computer. 
+                No more hours spent searching through library archives.
+            </p>
+            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-search"></i> Browse Questions
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-sign-in-alt"></i> Login to Access
+                    </a>
+                {% endif %}
+                <a href="#features" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-info-circle"></i> Learn More
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="text-center">
+            <div class="card border-0 bg-light">
+                <div class="card-body p-5">
+                    <i class="fas fa-graduation-cap text-primary" style="font-size: 4rem;"></i>
+                    <h3 class="mt-3 mb-3">Akatsi College of Education</h3>
+                    <p class="text-muted">
+                        Empowering students with digital access to educational resources
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section id="features" class="py-5">
+    <div class="row">
+        <div class="col-12 text-center mb-5">
+            <h2 class="fw-bold">Why Choose Our E-hub System?</h2>
+            <p class="lead text-muted">Designed to solve the challenges students face in accessing past questions</p>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 text-center">
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-search text-primary" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h5 class="card-title">Easy Search</h5>
+                    <p class="card-text">
+                        Find past questions instantly with our powerful search functionality. 
+                        No more manual browsing through hundreds of papers.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 text-center">
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-download text-success" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h5 class="card-title">Download & Study</h5>
+                    <p class="card-text">
+                        Download past questions directly to your device or study them online. 
+                        Access resources anytime, anywhere.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 text-center">
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-shield-alt text-warning" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h5 class="card-title">Secure Access</h5>
+                    <p class="card-text">
+                        Secure login system ensures only authorized students can access 
+                        the resources. Your data is protected.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="row align-items-center">
+        <div class="col-lg-6">
+            <h2 class="fw-bold mb-4">Centralized Resource Management</h2>
+            <p class="lead mb-4">
+                All past question papers are stored in a centralized database, 
+                making them easily accessible to all students.
+            </p>
+            <ul class="list-unstyled">
+                <li class="mb-2">
+                    <i class="fas fa-check text-success me-2"></i>
+                    Organized by course code and semester
+                </li>
+                <li class="mb-2">
+                    <i class="fas fa-check text-success me-2"></i>
+                    Searchable by course name or code
+                </li>
+                <li class="mb-2">
+                    <i class="fas fa-check text-success me-2"></i>
+                    Available 24/7 from any device
+                </li>
+                <li class="mb-2">
+                    <i class="fas fa-check text-success me-2"></i>
+                    Supports distance learning students
+                </li>
+            </ul>
+        </div>
+        <div class="col-lg-6">
+            <div class="card border-0">
+                <div class="card-body p-4">
+                    <div class="row text-center">
+                        <div class="col-6 mb-3">
+                            <div class="stats-card">
+                                <h3 class="mb-0">100+</h3>
+                                <small>Past Questions</small>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <div class="stats-card">
+                                <h3 class="mb-0">24/7</h3>
+                                <small>Availability</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stats-card">
+                                <h3 class="mb-0">Fast</h3>
+                                <small>Search</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stats-card">
+                                <h3 class="mb-0">Secure</h3>
+                                <small>Access</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %} 

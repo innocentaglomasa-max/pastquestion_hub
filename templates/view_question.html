@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}{{ past_question.title }} - Past Question Paper E-hub System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <!-- Question Details Header -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h2 class="mb-2">{{ past_question.title }}</h2>
+                        <p class="text-muted mb-1">
+                            <i class="fas fa-book me-2"></i>
+                            <strong>{{ past_question.course_name }}</strong> ({{ past_question.course_code }})
+                        </p>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-calendar me-2"></i>
+                            {{ past_question.semester }} Semester, {{ past_question.year }}
+                            <span class="ms-3">
+                                <i class="fas fa-download me-1"></i>
+                                {{ past_question.downloads }} downloads
+                            </span>
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <div class="d-flex gap-2 justify-content-md-end">
+                            <a href="{{ url_for('download_question', question_id=past_question.id) }}" 
+                               class="btn btn-primary">
+                                <i class="fas fa-download me-2"></i>Download
+                            </a>
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                                <img src="{{ url_for('static', filename='logo.png') }}" alt="Back" style="width: 18px; height: 18px; margin-right: 0.5rem;">
+                                <span>Back</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- File Viewer -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-file-alt me-2"></i>Question Paper Viewer
+                </h5>
+            </div>
+            <div class="card-body p-0">
+                {% set file_extension = past_question.file_path.split('.')[-1].lower() %}
+                
+                {% if file_extension in ['jpg', 'jpeg', 'png', 'gif'] %}
+                    <!-- Image Viewer -->
+                    <div class="text-center p-4">
+                        <img src="{{ url_for('download_question', question_id=past_question.id) }}" 
+                             class="img-fluid" alt="Question Paper" style="max-height: 80vh;">
+                    </div>
+                {% elif file_extension == 'pdf' %}
+                    <!-- PDF Viewer -->
+                    <div class="ratio ratio-16x9" style="height: 80vh;">
+                        <iframe src="{{ url_for('download_question', question_id=past_question.id) }}" 
+                                class="border-0" allowfullscreen></iframe>
+                    </div>
+                {% elif file_extension in ['doc', 'docx'] %}
+                    <!-- Word Document Viewer using Office Online -->
+                    <div class="ratio ratio-16x9" style="height: 80vh;">
+                        <iframe src="https://view.officeapps.live.com/op/view.aspx?src={{ request.url_root ~ url_for('public_question', question_id=past_question.id) | urlencode }}" 
+                                class="border-0" allowfullscreen></iframe>
+                    </div>
+                {% else %}
+                    <!-- Generic File Viewer -->
+                    <div class="text-center p-5">
+                        <i class="fas fa-file-alt text-muted" style="font-size: 4rem;"></i>
+                        <h5 class="mt-3 text-muted">File Preview Not Available</h5>
+                        <p class="text-muted">
+                            This file type cannot be previewed in the browser.
+                        </p>
+                        <a href="{{ url_for('download_question', question_id=past_question.id) }}" 
+                           class="btn btn-primary">
+                            <i class="fas fa-download me-2"></i>Download to View
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Study Tools -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-tools me-2"></i>Study Tools
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="d-grid">
+                            <button class="btn btn-outline-primary" onclick="window.print()">
+                                <i class="fas fa-print me-2"></i>Print Question
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-grid">
+                            <button class="btn btn-outline-secondary" onclick="toggleFullscreen()">
+                                <i class="fas fa-expand me-2"></i>Fullscreen View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-grid">
+                            <a href="{{ url_for('dashboard') }}?search={{ past_question.course_code }}" 
+                               class="btn btn-outline-secondary">
+                                <i class="fas fa-search me-2"></i>Find Similar Questions
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Questions -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-link me-2"></i>Related Questions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% if related_questions %}
+                        {% for question in related_questions %}
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">{{ question.title[:50] }}...</h6>
+                                    <p class="card-text small text-muted">
+                                        {{ question.semester }} {{ question.year }}
+                                    </p>
+                                    <a href="{{ url_for('view_question', question_id=question.id) }}" 
+                                       class="btn btn-sm btn-primary">
+                                        <i class="fas fa-eye me-1"></i>View
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="col-12">
+                            <p class="text-muted text-center">
+                                No related questions found for this course.
+                            </p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function toggleFullscreen() {
+    const element = document.documentElement;
+    if (!document.fullscreenElement) {
+        element.requestFullscreen().catch(err => {
+            console.log(`Error attempting to enable fullscreen: ${err.message}`);
+        });
+    } else {
+        document.exitFullscreen();
+    }
+}
+
+// Add keyboard shortcuts
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && document.fullscreenElement) {
+        document.exitFullscreen();
+    }
+});
+</script>
+{% endblock %}
